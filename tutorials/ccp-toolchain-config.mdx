@@ -61,9 +61,9 @@ Set up your build environment as follows:
     To further see what's under the hood, run:
 
     ```bash
-    bazel build //main:hello-world --toolchain_resolution_debug='@bazel_tools//tools/cpp:toolchain_type'
+    bazel build //main:hello-world --toolchain_resolution_debug='//cc:toolchain_type'
 
-    INFO: ToolchainResolution: Target platform @@platforms//host:host: Selected execution platform @@platforms//host:host, type @@bazel_tools//tools/cpp:toolchain_type -> toolchain @@bazel_tools+cc_configure_extension+local_config_cc//:cc-compiler-k8
+    INFO: ToolchainResolution: Target platform @@platforms//host:host: Selected execution platform @@platforms//host:host, type @@rules_cc+//cc:toolchain_type -> toolchain @@bazel_tools+cc_configure_extension+local_config_cc//:cc-compiler-k8
     ```
 
     Without specifying `--platforms`, Bazel builds the target for
@@ -103,7 +103,7 @@ slightly between different versions of clang.
     toolchain(
         name = "cc_toolchain_for_linux_x86_64",
         toolchain = ":linux_x86_64_toolchain",
-        toolchain_type = "@bazel_tools//tools/cpp:toolchain_type",
+        toolchain_type = "@rules_cc//cc:toolchain_type",
         exec_compatible_with = [
             "@platforms//cpu:x86_64",
             "@platforms//os:linux",

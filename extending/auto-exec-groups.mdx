@@ -18,9 +18,9 @@ example:
 ```python
 ctx.actions.run(
     ...,
-    executable = ctx.toolchain['@bazel_tools//tools/jdk:toolchain_type'].tool,
+    executable = ctx.toolchain['@rules_java//toolchains:toolchain_type'].tool,
     ...,
-    toolchain = '@bazel_tools//tools/jdk:toolchain_type',
+    toolchain = '@rules_java//toolchains:toolchain_type',
 )
 ```
 If the action does not use a tool or executable from a toolchain, and Blaze
