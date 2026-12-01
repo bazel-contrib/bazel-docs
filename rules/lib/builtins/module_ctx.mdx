@@ -312,10 +312,10 @@ Returns an opaque `sort_key` object for the given tag, which can be compared wit
 ## watch {#watch}
 
 ```
-None module_ctx.watch(path)
+None module_ctx.watch(*paths)
 ```
 
-Tells Bazel to watch for changes to the given path, whether or not it exists, or whether it's a file or a directory. Any changes to the file or directory will invalidate this repository or module extension, and cause it to be refetched or re-evaluated next time.
+Tells Bazel to watch for changes to the given paths, whether or not they exist, or whether they are files or directories. A change to any watched path will invalidate this repository or module extension, and cause it to be refetched or re-evaluated next time.
 
 "Changes" include changes to the contents of the file (if the path is a file); if the path was a file but is now a directory, or vice versa; and if the path starts or stops existing. Notably, this does *not* include changes to any files under the directory if the path is a directory. For that, use [`path.readdir()`](path#readdir) instead.
 
@@ -325,7 +325,7 @@ Note that attempting to watch paths inside the repo currently being fetched, or 
 
 | Parameter | Description |
 | --- | --- |
-| `path` | [string](../core/string); or [Label](../builtins/Label); or [path](../builtins/path); required  Path of the file to watch. |
+| `paths` | required  The paths to watch, each a `string`, `Label`, or `path`. |
 
 ## which {#which}
 
