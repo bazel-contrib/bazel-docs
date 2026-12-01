@@ -39,10 +39,10 @@ Options that appear before the command and are parsed by the client
   Tags: [`affects_outputs`](#effect_tag_AFFECTS_OUTPUTS), [`loses_incremental_state`](#effect_tag_LOSES_INCREMENTAL_STATE)
 </ParamField>
 
-<ParamField path="--[no]batch" type="boolean" default="false" deprecated>
-  If set, Bazel will be run as just a client process without a server, instead of in the standard client/server mode. This is deprecated and will be removed, please prefer shutting down the server explicitly if you wish to avoid lingering servers.
+<ParamField path="--[no]batch" type="boolean" default="false">
+  If set, Bazel runs as a single-command process rather than starting or reusing a persistent background server, and shuts down any running server in the same output base first. Useful for single-shot invocations where no background process may outlive the command (such as ephemeral containers). Substantially slower across repeated commands because JVM warmup and in-memory caches are discarded; prefer --nokeep_state_after_build for state isolation or --max_idle_secs for multi-command scripts.
 
-  Tags: [`loses_incremental_state`](#effect_tag_LOSES_INCREMENTAL_STATE), [`bazel_internal_configuration`](#effect_tag_BAZEL_INTERNAL_CONFIGURATION), [`deprecated`](#metadata_tag_DEPRECATED)
+  Tags: [`loses_incremental_state`](#effect_tag_LOSES_INCREMENTAL_STATE), [`bazel_internal_configuration`](#effect_tag_BAZEL_INTERNAL_CONFIGURATION)
 </ParamField>
 
 <ParamField path="--[no]batch_cpu_scheduling" type="boolean" default="false">
