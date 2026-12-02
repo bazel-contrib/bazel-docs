@@ -61,6 +61,7 @@ alias(
 | --- | --- |
 | `name` | [Name](/concepts/labels#target-names); required  A unique name for this target. |
 | `actual` | [Label](/concepts/labels); required The target this alias refers to. It does not need to be a rule, it can also be an input file. |
+| `aspect_hints` | List of [labels](/concepts/labels); default is `[]` The `aspect_hints` attribute is ignored on `alias` because [aspects](/extending/aspects) skip `alias` targets and apply directly to the underlying [`actual`](/reference/be/general#alias.actual) target instead. Set [`aspect_hints`](/reference/be/common-definitions#common.aspect_hints) on the underlying target rather than on the alias. This attribute will be removed from `alias` in a future release. |
 
 ## config_setting {#config_setting}
 [View rule source](https://github.com/bazelbuild/bazel/blob/master/src/main/java/com/google/devtools/build/lib/rules/config/ConfigRuleClasses.java)
