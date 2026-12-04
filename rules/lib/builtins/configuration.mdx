@@ -25,7 +25,7 @@ A boolean that tells whether code coverage is enabled for this run. Note that th
 dict configuration.default_shell_env
 ```
 
-A dictionary representing the static local shell environment. It maps variables to their values (strings).
+A dictionary representing the static local shell environment. It maps variables to their values (strings). This environment is computed for the OS Bazel runs on, so with `--incompatible_strict_action_env` it may differ from the environment that `use_default_shell_env = True` gives an action, which is computed for the OS of the action's execution platform.
 ## host_path_separator {#host_path_separator}
 
 ```

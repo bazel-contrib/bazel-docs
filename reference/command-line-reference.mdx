@@ -229,8 +229,14 @@ Options that appear before the command and are parsed by the client
   Tags: [`bazel_internal_configuration`](#effect_tag_BAZEL_INTERNAL_CONFIGURATION)
 </ParamField>
 
+<ParamField path="--[no]windows_enable_directory_symlinks" type="boolean" default="false">
+  If true, and --windows_enable_symlinks is also enabled, create directory symlinks on Windows instead of junctions. Existing links may be reused. Directory symlinks and junctions resolve nested relative symlinks differently.
+
+  Tags: [`bazel_internal_configuration`](#effect_tag_BAZEL_INTERNAL_CONFIGURATION)
+</ParamField>
+
 <ParamField path="--[no]windows_enable_symlinks" type="boolean" default="false">
-  If true, real symbolic links will be created on Windows instead of file copying. Requires Windows developer mode to be enabled and Windows 10 version 1703 or greater.
+  If true, real symbolic links will be created for files on Windows instead of copying them. Directory symlinks also require --windows_enable_directory_symlinks. Requires Windows developer mode to be enabled and Windows 10 version 1703 or greater.
 
   Tags: [`bazel_internal_configuration`](#effect_tag_BAZEL_INTERNAL_CONFIGURATION)
 </ParamField>
@@ -3545,7 +3551,10 @@ Miscellaneous options, not otherwise categorized.
 
 <ParamField path="--[no]incompatible_strict_action_env" type="boolean" default="true">
   If true, Bazel uses an environment with a static value for PATH and does not
-  inherit `LD_LIBRARY_PATH`. Use `--action_env=ENV_VARIABLE` if you want to
+  inherit `LD_LIBRARY_PATH`. The default PATH depends on the OS of the action's
+  execution platform, falling back to the OS Bazel runs on if the platform has no
+  `@platforms//os` constraint, and to a generic Unix PATH if Bazel doesn't recognize
+  the platform's OS. Use `--action_env=ENV_VARIABLE` if you want to
   inherit specific environment variables from the client, but note that doing so
   can prevent cross-user caching if a shared cache is used.
 
@@ -3665,7 +3674,8 @@ Miscellaneous options, not otherwise categorized.
   Absolute path to the shell executable for Bazel to use. If this is unset, but the
   `BAZEL_SH` environment variable is set on the first Bazel invocation (that starts
   up a Bazel server), Bazel uses that. If neither is set, Bazel uses a hard-coded
-  default path depending on the operating system it runs on;
+  default path depending on the OS of the action's execution platform, or the OS
+  Bazel runs on if the platform has no `@platforms//os` constraint:
 
   - Windows: `C:/msys64/usr/bin/bash.exe`
   - FreeBSD and OpenBSD: `/usr/local/bin/bash`
@@ -6463,7 +6473,10 @@ Miscellaneous options, not otherwise categorized.
 
 <ParamField path="--[no]incompatible_strict_action_env" type="boolean" default="true">
   If true, Bazel uses an environment with a static value for PATH and does not
-  inherit `LD_LIBRARY_PATH`. Use `--action_env=ENV_VARIABLE` if you want to
+  inherit `LD_LIBRARY_PATH`. The default PATH depends on the OS of the action's
+  execution platform, falling back to the OS Bazel runs on if the platform has no
+  `@platforms//os` constraint, and to a generic Unix PATH if Bazel doesn't recognize
+  the platform's OS. Use `--action_env=ENV_VARIABLE` if you want to
   inherit specific environment variables from the client, but note that doing so
   can prevent cross-user caching if a shared cache is used.
 
@@ -6583,7 +6596,8 @@ Miscellaneous options, not otherwise categorized.
   Absolute path to the shell executable for Bazel to use. If this is unset, but the
   `BAZEL_SH` environment variable is set on the first Bazel invocation (that starts
   up a Bazel server), Bazel uses that. If neither is set, Bazel uses a hard-coded
-  default path depending on the operating system it runs on;
+  default path depending on the OS of the action's execution platform, or the OS
+  Bazel runs on if the platform has no `@platforms//os` constraint:
 
   - Windows: `C:/msys64/usr/bin/bash.exe`
   - FreeBSD and OpenBSD: `/usr/local/bin/bash`
@@ -8214,7 +8228,10 @@ Miscellaneous options, not otherwise categorized.
 
 <ParamField path="--[no]incompatible_strict_action_env" type="boolean" default="true">
   If true, Bazel uses an environment with a static value for PATH and does not
-  inherit `LD_LIBRARY_PATH`. Use `--action_env=ENV_VARIABLE` if you want to
+  inherit `LD_LIBRARY_PATH`. The default PATH depends on the OS of the action's
+  execution platform, falling back to the OS Bazel runs on if the platform has no
+  `@platforms//os` constraint, and to a generic Unix PATH if Bazel doesn't recognize
+  the platform's OS. Use `--action_env=ENV_VARIABLE` if you want to
   inherit specific environment variables from the client, but note that doing so
   can prevent cross-user caching if a shared cache is used.
 
@@ -8334,7 +8351,8 @@ Miscellaneous options, not otherwise categorized.
   Absolute path to the shell executable for Bazel to use. If this is unset, but the
   `BAZEL_SH` environment variable is set on the first Bazel invocation (that starts
   up a Bazel server), Bazel uses that. If neither is set, Bazel uses a hard-coded
-  default path depending on the operating system it runs on;
+  default path depending on the OS of the action's execution platform, or the OS
+  Bazel runs on if the platform has no `@platforms//os` constraint:
 
   - Windows: `C:/msys64/usr/bin/bash.exe`
   - FreeBSD and OpenBSD: `/usr/local/bin/bash`
@@ -9788,7 +9806,10 @@ Miscellaneous options, not otherwise categorized.
 
 <ParamField path="--[no]incompatible_strict_action_env" type="boolean" default="true">
   If true, Bazel uses an environment with a static value for PATH and does not
-  inherit `LD_LIBRARY_PATH`. Use `--action_env=ENV_VARIABLE` if you want to
+  inherit `LD_LIBRARY_PATH`. The default PATH depends on the OS of the action's
+  execution platform, falling back to the OS Bazel runs on if the platform has no
+  `@platforms//os` constraint, and to a generic Unix PATH if Bazel doesn't recognize
+  the platform's OS. Use `--action_env=ENV_VARIABLE` if you want to
   inherit specific environment variables from the client, but note that doing so
   can prevent cross-user caching if a shared cache is used.
 
@@ -9908,7 +9929,8 @@ Miscellaneous options, not otherwise categorized.
   Absolute path to the shell executable for Bazel to use. If this is unset, but the
   `BAZEL_SH` environment variable is set on the first Bazel invocation (that starts
   up a Bazel server), Bazel uses that. If neither is set, Bazel uses a hard-coded
-  default path depending on the operating system it runs on;
+  default path depending on the OS of the action's execution platform, or the OS
+  Bazel runs on if the platform has no `@platforms//os` constraint:
 
   - Windows: `C:/msys64/usr/bin/bash.exe`
   - FreeBSD and OpenBSD: `/usr/local/bin/bash`
@@ -12774,7 +12796,10 @@ Miscellaneous options, not otherwise categorized.
 
 <ParamField path="--[no]incompatible_strict_action_env" type="boolean" default="true">
   If true, Bazel uses an environment with a static value for PATH and does not
-  inherit `LD_LIBRARY_PATH`. Use `--action_env=ENV_VARIABLE` if you want to
+  inherit `LD_LIBRARY_PATH`. The default PATH depends on the OS of the action's
+  execution platform, falling back to the OS Bazel runs on if the platform has no
+  `@platforms//os` constraint, and to a generic Unix PATH if Bazel doesn't recognize
+  the platform's OS. Use `--action_env=ENV_VARIABLE` if you want to
   inherit specific environment variables from the client, but note that doing so
   can prevent cross-user caching if a shared cache is used.
 
@@ -12894,7 +12919,8 @@ Miscellaneous options, not otherwise categorized.
   Absolute path to the shell executable for Bazel to use. If this is unset, but the
   `BAZEL_SH` environment variable is set on the first Bazel invocation (that starts
   up a Bazel server), Bazel uses that. If neither is set, Bazel uses a hard-coded
-  default path depending on the operating system it runs on;
+  default path depending on the OS of the action's execution platform, or the OS
+  Bazel runs on if the platform has no `@platforms//os` constraint:
 
   - Windows: `C:/msys64/usr/bin/bash.exe`
   - FreeBSD and OpenBSD: `/usr/local/bin/bash`
