@@ -17,6 +17,7 @@ Some fields of this object are only applicable for certain kinds of actions. Fie
 * [mnemonic](#mnemonic)
 * [outputs](#outputs)
 * [substitutions](#substitutions)
+* [tools](#tools)
 
 ## args {#args}
 
@@ -80,3 +81,10 @@ dict Action.substitutions
 
 For actions created by [ctx.actions.expand_template()](../builtins/actions#expand_template), an immutable dict holding the substitution mapping.
 May return `None`.
+## tools {#tools}
+
+```
+depset Action.tools
+```
+
+A set of the tool files of this action. Tools are a subset of [inputs](#inputs).
