@@ -14,14 +14,6 @@ See Bazel's [Docs contribution
 workflow](https://bazel.build/contribute/docs-contribution-workflow) for more
 information on how to make changes to Bazel's documentation site.
 
-### Locally maintained community page
-
-[`community/sig.mdx`](community/sig.mdx) is maintained in this repository and
-excluded from upstream synchronization through `.rsyncignore`. It provides the
-`/community/sig` overview; the canonical SIG list, charters, templates, and
-onboarding/offboarding process live in the
-[TSC repository](https://github.com/bazel-contrib/community-for-bazel-tsc/tree/main/sigs).
-
 ### Agent-assisted migration
 
 Agent skills for fixing bazel.build migration bugs live in [`agent-skills/`](agent-skills/).
