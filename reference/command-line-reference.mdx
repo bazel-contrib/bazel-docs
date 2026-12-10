@@ -3878,7 +3878,7 @@ Options that control build execution
 <ParamField path="--experimental_max_transitive_analysis_nodes" type="a long integer" default="0">
   Maximum number of transitive analysis nodes allowed for a single top-level target. If positive, the build fails if any top-level target exceeds this limit.
 
-  Tags: [`loading_and_analysis`](#effect_tag_LOADING_AND_ANALYSIS)
+  Tags: [`loading_and_analysis`](#effect_tag_LOADING_AND_ANALYSIS), [`experimental`](#metadata_tag_EXPERIMENTAL)
 </ParamField>
 
 <ParamField path="--experimental_sandbox_async_tree_delete_idle_threads" type="an integer, or a keyword (&quot;auto&quot;, &quot;HOST_CPUS&quot;, &quot;HOST_RAM&quot;), optionally followed by an operation ([-|*]&lt;float&gt;) eg. &quot;auto&quot;, &quot;HOST_CPUS*.5&quot;" default="4">
@@ -4632,6 +4632,12 @@ Options that affect the verbosity, format or location of logging
   If materializing param files, do so with direct writes to disk.
 
   Tags: [`execution`](#effect_tag_EXECUTION)
+</ParamField>
+
+<ParamField path="--experimental_max_transitive_target_counts_to_log" type="an integer" default="0">
+  Maximum number of top-level targets per metric (transitive analysis nodes and transitive actions) whose counts are reported in telemetry; the deduplicated union of both top-N sets is reported.
+
+  Tags: [`bazel_monitoring`](#effect_tag_BAZEL_MONITORING), [`experimental`](#metadata_tag_EXPERIMENTAL)
 </ParamField>
 
 <ParamField path="--[no]experimental_run_bep_event_include_residue" type="boolean" default="false">
@@ -10606,7 +10612,17 @@ Options relating to the output and semantics of the `mod` subcommand
   `graph`, `streamed_proto` and `streamed_jsonproto`, but each subcommand supports only a
   subset: the graph subcommands (`all_paths`, `deps`, `explain`, `graph` and `path`)
   support `text`, `json` and `graph`; `show_repo` supports `text`, `streamed_proto` and
-  `streamed_jsonproto`; `show_extension` supports only `text`.
+  `streamed_jsonproto`; `show_toolchains` and `show_execution_platforms` support `text`
+  and `json`; `show_extension` supports only `text`.
+
+  Tags: [`terminal_output`](#effect_tag_TERMINAL_OUTPUT)
+</ParamField>
+
+<ParamField path="--toolchain_type" type="a string">
+  For `mod show_toolchains`: only display the toolchains of this toolchain type, which is
+  interpreted relative to the chosen base module. Can be specified multiple times.
+
+  *May be used multiple times; values are accumulated.*
 
   Tags: [`terminal_output`](#effect_tag_TERMINAL_OUTPUT)
 </ParamField>
