@@ -4774,6 +4774,16 @@ Options that affect the verbosity, format or location of logging
   Tags: [`terminal_output`](#effect_tag_TERMINAL_OUTPUT)
 </ParamField>
 
+<ParamField path="--[no]unmap_subcommand_paths" type="boolean" default="false">
+  When displaying subcommands (`--subcommands`) for path-mapped actions, report the
+  command line with unmapped execroot paths instead of the mapped paths used during
+  execution. This allows copy-pasting the printed command directly into a local shell
+  without disabling path mapping or invalidating build caches. For actions that use
+  parameter files, combine with `--expand_param_files`.
+
+  Tags: [`terminal_output`](#effect_tag_TERMINAL_OUTPUT)
+</ParamField>
+
 <ParamField path="--[no]verbose_failures" type="boolean" default="false">
   If a command fails, print out the full command line.
 
@@ -6706,7 +6716,7 @@ Options specifying or altering a generic input to a Bazel command that does not 
 <ParamField path="--invocation_policy" type="a string">
   Applies an invocation policy to the options to be canonicalized.
 
-  Tags: [`affects_outputs`](#effect_tag_AFFECTS_OUTPUTS), [`terminal_output`](#effect_tag_TERMINAL_OUTPUT)
+  Tags: [`affects_outputs`](#effect_tag_AFFECTS_OUTPUTS), [`terminal_output`](#effect_tag_TERMINAL_OUTPUT), [`fully_redacted_in_logs`](#metadata_tag_FULLY_REDACTED_IN_LOGS)
 </ParamField>
 
 
