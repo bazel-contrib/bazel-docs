@@ -678,6 +678,17 @@ hot_chocolate_transition = transition(
 )
 ```
 
+### Resetting settings to their defaults {#resetting-settings}
+
+Setting an output to `None` resets that setting to its default value. This
+works for build settings and for native options, except those with list values.
+
+```python
+# example/transitions/transitions.bzl
+def _impl(settings, attr):
+    return {"//example:favorite_flavor": None}
+```
+
 ### Composing transitions {#composing-transitions}
 
 Two transitions can be combined into a single new transition using
