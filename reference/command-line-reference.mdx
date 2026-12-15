@@ -583,24 +583,8 @@ This option affects semantics of the Starlark language or the build API accessib
   Tags: [`loading_and_analysis`](#effect_tag_LOADING_AND_ANALYSIS), [`incompatible_change`](#metadata_tag_INCOMPATIBLE_CHANGE)
 </ParamField>
 
-<ParamField path="--[no]experimental_starlark_dynamic_type_checking" type="boolean" default="false">
-  Enables dynamic type checking of arguments and return values for functions that contain type annotations or related syntax.
-
-  Tags: [`loading_and_analysis`](#effect_tag_LOADING_AND_ANALYSIS), [`experimental`](#metadata_tag_EXPERIMENTAL)
-</ParamField>
-
-<ParamField path="--[no]experimental_starlark_static_type_checking" type="boolean" default="true">
-  Enables static type checking in files and functions that contain type annotations or related syntax.
-
-  Tags: [`loading_and_analysis`](#effect_tag_LOADING_AND_ANALYSIS), [`experimental`](#metadata_tag_EXPERIMENTAL)
-</ParamField>
-
-<ParamField path="--experimental_starlark_type_checking" type="void">
-  Enables both static and dynamic type checking in files and functions that contain type annotations or related syntax. This is an expansion flag for --experimental_starlark_static_type_checking and --experimental_starlark_dynamic_type_checking. (When both flags are disabled, Bazel is more forgiving of invalid types in type annotations.)
-
-  Expands to:
-  - `--experimental_starlark_static_type_checking`
-  - `--experimental_starlark_dynamic_type_checking`
+<ParamField path="--[no]experimental_starlark_type_checking" type="boolean" default="true">
+  Enables static type checking in files and functions that contain type annotations or related syntax. When this flag is enabled, by default only .bzl files in the main repository are type-checked; but all .bzl files that contain type annotations (regardless of repository) have their exported globals' types inferred to allow type-checking load()-ed symbols used by the main repository.
 
   Tags: [`loading_and_analysis`](#effect_tag_LOADING_AND_ANALYSIS), [`experimental`](#metadata_tag_EXPERIMENTAL)
 </ParamField>
