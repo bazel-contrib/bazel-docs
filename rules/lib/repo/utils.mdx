@@ -595,6 +595,13 @@ use_netrc(<a href="#use_netrc-netrc">netrc</a>, <a href="#use_netrc-urls">urls</
 
 Compute an auth dict from a parsed netrc file and a list of URLs.
 
+The host of each URL is determined as specified by RFC 3986 and compared
+case-insensitively with the machine names in `netrc` and the keys of
+`patterns`. If several of them differ only in case, an exact match takes
+precedence, otherwise the last one is used. URLs with user information or a
+malformed authority are ignored.
+
+
 ### Parameters
 
 <table class="params-table">
