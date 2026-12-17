@@ -3865,6 +3865,12 @@ Options that control build execution
   Tags: [`host_machine_resource_optimizations`](#effect_tag_HOST_MACHINE_RESOURCE_OPTIMIZATIONS), [`execution`](#effect_tag_EXECUTION)
 </ParamField>
 
+<ParamField path="--experimental_max_transitive_actions" type="a long integer" default="0">
+  Maximum number of transitive actions allowed for a single top-level rule target. If positive, the build fails if any top-level rule target exceeds this limit.
+
+  Tags: [`loading_and_analysis`](#effect_tag_LOADING_AND_ANALYSIS), [`experimental`](#metadata_tag_EXPERIMENTAL)
+</ParamField>
+
 <ParamField path="--experimental_max_transitive_analysis_nodes" type="a long integer" default="0">
   Maximum number of transitive analysis nodes allowed for a single top-level target. If positive, the build fails if any top-level target exceeds this limit.
 
@@ -3901,6 +3907,18 @@ Options that control build execution
   If enabled, could shrink worker pool if worker memory pressure is high. This flag works only when flag experimental_total_worker_memory_limit_mb is enabled.
 
   Tags: [`execution`](#effect_tag_EXECUTION), [`host_machine_resource_optimizations`](#effect_tag_HOST_MACHINE_RESOURCE_OPTIMIZATIONS)
+</ParamField>
+
+<ParamField path="--experimental_soft_max_transitive_actions" type="a long integer" default="0">
+  Soft maximum number of transitive actions allowed for a single top-level rule target. If positive, the build fails if any top-level rule target exceeds this limit unless it is allowlisted.
+
+  Tags: [`loading_and_analysis`](#effect_tag_LOADING_AND_ANALYSIS), [`experimental`](#metadata_tag_EXPERIMENTAL)
+</ParamField>
+
+<ParamField path="--experimental_soft_max_transitive_analysis_nodes" type="a long integer" default="0">
+  Soft maximum number of transitive analysis nodes allowed for a single top-level rule target. If positive, the build fails if any top-level rule target exceeds this limit unless it is allowlisted.
+
+  Tags: [`loading_and_analysis`](#effect_tag_LOADING_AND_ANALYSIS), [`experimental`](#metadata_tag_EXPERIMENTAL)
 </ParamField>
 
 <ParamField path="--experimental_total_worker_memory_limit_mb" type="an integer number of MBs, or &quot;HOST_RAM&quot;, optionally followed by [-|*]&lt;float&gt;." default="0">
