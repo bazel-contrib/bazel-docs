@@ -4184,6 +4184,17 @@ Options that control the output of the command
   Tags: [`execution`](#effect_tag_EXECUTION), [`affects_outputs`](#effect_tag_AFFECTS_OUTPUTS)
 </ParamField>
 
+<ParamField path="--experimental_build_actions_with_mnemonic" type="comma-separated list of options">
+  A list of comma-separated action mnemonics whose outputs should be built on top-level
+  targets, even when those outputs are not part of the requested output groups (such as
+  header compilation actions on leaf targets). Artifacts built via this option are not
+  displayed in results (see `--show_result`).
+
+  *May be used multiple times; values are accumulated.*
+
+  Tags: [`execution`](#effect_tag_EXECUTION), [`affects_outputs`](#effect_tag_AFFECTS_OUTPUTS), [`experimental`](#metadata_tag_EXPERIMENTAL)
+</ParamField>
+
 <ParamField path="--[no]experimental_use_validation_aspect" type="boolean" default="false">
   Whether to run validation actions using aspect (for parallelism with tests).
 
