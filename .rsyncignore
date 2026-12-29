@@ -23,3 +23,6 @@
 /reference/be
 /reference/command-line-reference.mdx
 /rules/lib
+
+# Maintained here; SIG governance is canonical in community-for-bazel-tsc.
+/community/sig.mdx
