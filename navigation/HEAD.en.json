@@ -52,6 +52,7 @@
             "start/cpp",
             "start/java",
             "start/go",
+            "start/python",
             "start/android-app",
             "start/ios-app"
           ]
